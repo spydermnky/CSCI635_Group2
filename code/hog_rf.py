@@ -8,10 +8,10 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split, RandomizedSearchCV
 
-save = False
+save = True
 
 if save:
-    data_dir = Path('C:/Users/tockrin/Repositories/CSCI635_Group2/data/PetImages')
+    data_dir = Path('../data/PetImages')
     class_names = sorted(p.name for p in data_dir.iterdir() if p.is_dir())
     label_to_index = {name: idx for idx, name in enumerate(class_names)}
     
