@@ -30,6 +30,6 @@ if VALIDATION_MODE:
     validation_accuracies = validate_model(validation_dataloader, device, NUM_EPOCHS, MODEL_PATH, MODEL_FILE_TYPE)
     train_accuracies = validate_model(train_dataloader, device, NUM_EPOCHS, MODEL_PATH, MODEL_FILE_TYPE)
     fig, ax = plot_accuracies(validation_accuracies, NUM_EPOCHS, 'Validation Accuracy')
-    plot_accuracies(train_accuracies, NUM_EPOCHS, 'Training Accuracy', fig = fig, ax = ax)
+    plot_accuracies(train_accuracies, NUM_EPOCHS, 'Training Accuracy', fig = fig, ax = ax, filename = 'second_model_accuracy.jpg')
 if TEST_MODE:
     test_model(test_dataloader, device, NUM_EPOCHS, MODEL_PATH, MODEL_FILE_TYPE)

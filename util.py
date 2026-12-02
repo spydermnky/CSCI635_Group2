@@ -91,7 +91,7 @@ def validate_model(dataloader, device, num_epochs, model_path, model_file_extens
         accuracies.append(accuracy)
     return accuracies
 
-def plot_accuracies(accuracies, num_epochs, label, fig = None, ax = None):
+def plot_accuracies(accuracies, num_epochs, label, fig = None, ax = None, filename = None):
     plt.rcParams.update({'font.size': 20})
     if fig == None or ax == None: fig, ax = plt.subplots(1, 1, figsize = (20, 10))
     ax.set_title('')
@@ -100,4 +100,6 @@ def plot_accuracies(accuracies, num_epochs, label, fig = None, ax = None):
     ax.plot(range(num_epochs), accuracies, label = label)
     plt.legend()
     plt.show()
+    if filename:
+        plt.savefig(filename)
     return fig, ax
