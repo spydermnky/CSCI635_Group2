@@ -4,18 +4,21 @@ from PIL import Image
 from skimage.feature import hog
 from skimage.transform import resize
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import accuracy_score
-from sklearn.model_selection import train_test_split, RandomizedSearchCV
+from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDisplay
+from sklearn.model_selection import train_test_split, GridSearchCV, LearningCurveDisplay
+from sklearn.pipeline import Pipeline, make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+import matplotlib.pyplot as plt
 
-save = True
+forest = False
+save = False
 
 if save:
     data_dir = Path('../data/PetImages')
     class_names = sorted(p.name for p in data_dir.iterdir() if p.is_dir())
     label_to_index = {name: idx for idx, name in enumerate(class_names)}
     
-    # Assume `images` is a list/array of RGB or grayscale images and `labels` is a 1D array
     target_size = (224, 224)
     features = []
     labels = []
@@ -51,29 +54,25 @@ else:
 X_train, X_temp, y_train, y_temp = train_test_split(X, y, test_size = 0.3, stratify = y, random_state = 42)
 X_val, X_test, y_val, y_test = train_test_split(X_temp, y_temp, test_size = 0.5, stratify = y_temp, random_state = 42)
 
-clf = RandomForestClassifier(
-    n_estimators = 400,
-    max_depth = 15,
-    n_jobs = -1,
-    random_state = 42,
-    verbose = 1
-)
-clf2 = RandomForestClassifier(
-    n_estimators = 400,
-    max_depth = 15,
-    min_samples_leaf = 10,
-    max_features = 0.5,
-    ccp_alpha = 0.0,
-    max_samples = 0.85,
-    n_jobs = -1,
-    random_state = 42,
-    verbose = 1
+if forest:
+    clf = RandomForestClassifier(
+        n_estimators = 400,
+        max_depth = 15,
+        n_jobs = -1,
+        random_state = 42,
+        verbose = 1
     )
+    
+    clf.fit(X_train, y_train)
+    preds = clf.predict(X_val)
+    print(f'Validation accuracy forest: {accuracy_score(y_val, preds):.3f}')
 
-clf.fit(X_train, y_train)
-clf2.fit(X_train, y_train)
-
-preds = clf.predict(X_val)
-preds2 = clf2.predict(X_val)
-print(f'Validation accuracy: {accuracy_score(y_val, preds):.3f}')
-print(f'Validation accuracy 2: {accuracy_score(y_val, preds2):.3f}')
+model = make_pipeline(
+    StandardScaler(),
+    SVC(kernel="rbf", C=2.0, gamma="scale", random_state=42, verbose = 1),
+)
+model.fit(X_train, y_train)
+svm_preds = model.predict(X_val)
+print(f'Validation accuracy svm: {accuracy_score(y_val, svm_preds):.3f}')
+svm_preds_test = model.predict(X_test)
+print(f'Test accuracy svm: {accuracy_score(y_test, svm_preds_test):.3f}')
