@@ -3,4 +3,7 @@ pandas
 matplotlib
 pillow
 scikit-learn
+scikit-image
+tensorflow
+scipy
 jupyter
