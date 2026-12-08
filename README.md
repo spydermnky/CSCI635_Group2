@@ -32,3 +32,7 @@ This code creates, trains, and tests our from-scratch CNN model. Run all cells i
 ### hog_model.py
 
 This code creates, trains, and tests our Histogram of Oriented Gradients into Support Vector Machine model. To confirm that this code will run successfully, take note of the save variable. The first time running this code, ensure that it is set to True to create the HOG file. On future runs, this variable can be set to False to read this file and save the time taken to perform the feature extraction. The forest variable signifies whether the defunct Random Forest model should be created and trained, which is left in our code for the purpose of exploring our previous work but is not a part of our final 3 models for this project.
+
+### data_separation.py
+
+This code creates subfolders in the data/ folder for each of training, validation, and test pet images.
